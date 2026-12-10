@@ -1,0 +1,66 @@
+name: Country information or image contribution
+description: Suggest a sourced correction, fact, or image for WorldAtlas. Submissions are reviewed before publication.
+title: "[Contribution]: "
+labels: ["community contribution", "needs review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve WorldAtlas. Do not submit personal information. Nothing is published automatically.
+  - type: input
+    id: country
+    attributes:
+      label: Country or territory
+      placeholder: Ghana
+    validations:
+      required: true
+  - type: dropdown
+    id: contribution_type
+    attributes:
+      label: Contribution type
+      options:
+        - Factual correction
+        - New geographic information
+        - Image suggestion
+        - Source or citation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should Atlas include or correct?
+      description: Be specific. Include units, dates and geographic context where relevant.
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Evidence or source URL
+      description: Prefer primary sources, recognised scientific datasets or official statistics.
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: image_url
+    attributes:
+      label: Image source page (if applicable)
+      description: Link to the original image page, not just a search result.
+      placeholder: https://...
+    validations:
+      required: false
+  - type: input
+    id: image_creator
+    attributes:
+      label: Image creator and licence
+      description: Required for image suggestions. Include the creator and exact licence or usage terms.
+      placeholder: Creator · CC BY 4.0
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      placeholder: Any limitations, date, or notes the editor should know?
+    validations:
+      required: false
