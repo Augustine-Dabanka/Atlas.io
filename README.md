@@ -8,6 +8,7 @@ A responsive, multi-page geography platform built with HTML, CSS and vanilla Jav
 - `explore.html` — interactive Earth globe and layer controls
 - `countries.html` — searchable, filterable country directory
 - `country.html?code=GHA` — reusable country profile template
+- `country-history.html` — country timelines, historical stories, interactive map, comparison and quizzes
 - `continents.html` — seven-continent directory
 - `islands.html` — island-country starter directory
 - `maps.html` — map room with provider attribution
