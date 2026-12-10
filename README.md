@@ -38,12 +38,19 @@ Guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 ## Current implementation limits
 
-- Country facts are loaded from REST Countries and inherit its coverage and update cadence. They are not an authoritative legal/political source.
+- Country reference records are sourced from the open mledoze/countries dataset (no API key required), normalized for the site and cached per browser session. Changing statistics remain reference values, not live census data.
 - The initial islands directory is explicitly a curated starter list, not a complete inventory of all islands and territories.
-- Globe layer toggles currently provide the interaction framework and user feedback; borders, timezone polygons, elevation, hydrology and city overlays still require dedicated geographic datasets and integration. The UI must not imply these overlays are already rendered.
-- Zooming out reveals a styled solar-system transition panel. Full 3D planetary navigation is a later engineering milestone, not claimed complete in this foundation.
-- Satellite basemap mode is not connected yet.
+- Natural Earth country boundary geometry is loaded at 1:110m, 1:50m and 1:10m scales as users zoom. Country borders are rendered on the 3D globe and map room. Time-zone polygons, elevation, hydrology and major-city overlays still require dedicated datasets; the UI must not imply those layers are complete.
+- Zooming out reveals the current space transition scene. The globe supports close country-level zoom and 3D perspective; this is not a full 3D terrain or building model.
+- Satellite basemap mode uses Esri World Imagery with provider attribution; provider terms apply.
 - Country boundary geometry, disputed borders and territory status require source-specific data and editorial treatment.
+
+## UX and performance refinements
+
+- Compact dropdown navigation groups related pages and remains keyboard-accessible.
+- First-visit welcome panel, brief splash screen, theme transitions and page-exit motion respect reduced-motion preferences.
+- Country and editorial images use lazy loading and asynchronous decoding.
+- The quiz includes a larger randomized question bank.
 
 ## Quality principles
 
