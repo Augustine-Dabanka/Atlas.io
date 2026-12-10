@@ -1,0 +1,31 @@
+name: Atlas.io static smoke checks
+
+on:
+  push:
+    branches:
+      - fix/atlas-io-navigation-assets
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-check:
+    name: Static routes and JavaScript syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check atlas-enhancements.js
+          node --check .github/scripts/smoke-check.mjs
+      - name: Validate pages, links and supported controls
+        run: node .github/scripts/smoke-check.mjs

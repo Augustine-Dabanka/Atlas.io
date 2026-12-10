@@ -1,4 +1,4 @@
-# WorldAtlas source and reuse register
+# Atlas.io source and reuse register
 
 | Resource | Use | Licence / reuse note | Required treatment |
 |---|---|---|---|

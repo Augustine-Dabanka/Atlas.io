@@ -1,4 +1,4 @@
-# WorldAtlas V2 — Ocean Blue redesign foundation
+# Atlas.io — Ocean Blue redesign foundation
 
 A responsive, multi-page geography platform built with HTML, CSS and vanilla JavaScript. This is a separate redesign branch and does not replace the current production homepage.
 
@@ -50,6 +50,9 @@ Guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
 - Country boundary geometry, disputed borders and territory status require source-specific data and editorial treatment.
 
 ## UX and performance refinements
+
+- Hybrid design direction: cinematic homepage and immersive exploration layouts, with compact, information-dense country profiles, map controls and reference pages.
+- Terafab-inspired motion language: restrained scroll reveals, gentle image settling, cross-page transitions and a reading progress indicator on the homepage. Motion respects reduced-motion preferences.
 
 - Compact dropdown navigation groups related pages and remains keyboard-accessible.
 - The intrusive splash and first-visit welcome modal have been removed. Theme changes are immediate rather than using blanket transitions. Enhancement styles are bundled into the primary stylesheet to prevent the late old-layout flash.
