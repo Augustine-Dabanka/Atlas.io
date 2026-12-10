@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore countries, continents, islands, maps and geographical facts with WorldAtlas.">
+  <title>WorldAtlas — Explore. Learn. Discover.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="WorldAtlas home"><span class="brand-globe">🌍</span><span>World<span class="brand-accent">Atlas</span></span></a>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#continents">Continents</a>
+      <a class="nav-link" href="#countries">Countries</a>
+      <a class="nav-link" href="#islands">Islands</a>
+      <a class="nav-link" href="#map-section">Maps</a>
+      <a class="nav-link" href="#geography">Geography</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="focus-search" aria-label="Focus country search" title="Search countries">⌕</button>
+      <button class="icon-button" id="theme-toggle" aria-label="Switch theme" title="Switch theme">☼</button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> EXPLORE · LEARN · DISCOVER</p>
+        <h1>The Complete<br><span class="title-highlight">WorldAtlas</span></h1>
+        <p class="hero-description">Explore countries, islands and territories around the world—with detailed geography, maps and facts to help you understand our planet.</p>
+        <form class="search-form" id="country-search">
+          <span class="search-symbol">⌕</span>
+          <input id="search-input" type="search" placeholder="Search a country, capital, region…" autocomplete="off" aria-label="Search countries">
+          <button type="submit">Search <span>→</span></button>
+        </form>
+        <div class="stats-row">
+          <div class="stat-card stat-blue"><span class="stat-icon">🌐</span><div><strong id="country-count">—</strong><small>Countries & territories</small></div></div>
+          <div class="stat-card stat-green"><span class="stat-icon">⌖</span><div><strong>7</strong><small>Continents</small></div></div>
+          <div class="stat-card stat-purple"><span class="stat-icon">🏝</span><div><strong>Island explorer</strong><small>Island nations & regions</small></div></div>
+          <div class="stat-card stat-gold"><span class="stat-icon">▲</span><div><strong>Land & sea</strong><small>Physical geography</small></div></div>
+        </div>
+      </div>
+      <div class="hero-globe-wrap">
+        <div class="globe-frame">
+          <div id="globe" aria-label="Interactive 3D globe"></div>
+          <div class="globe-caption"><span class="live-dot"></span> INTERACTIVE EARTH <span class="caption-divider">·</span> DRAG TO ROTATE</div>
+        </div>
+        <div class="globe-controls">
+          <p><span>🌐</span> Globe Controls</p>
+          <button id="globe-rotate"><span>↻</span> Auto rotate</button>
+          <button id="globe-zoom-in"><span>＋</span> Zoom in</button>
+          <button id="globe-zoom-out"><span>－</span> Zoom out</button>
+          <button id="globe-reset"><span>⟳</span> Reset view</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-access shell">
+      <a href="#continents"><span class="quick-icon cyan">🌐</span><span>Continents</span><b>›</b></a>
+      <a href="#countries"><span class="quick-icon coral">🏳</span><span>Countries</span><b>›</b></a>
+      <a href="#islands"><span class="quick-icon green">🏝</span><span>Islands & territories</span><b>›</b></a>
+      <a href="#map-section"><span class="quick-icon blue">🗺</span><span>World maps</span><b>›</b></a>
+      <a href="#geography"><span class="quick-icon gold">⛰</span><span>Geographical features</span><b>›</b></a>
+      <a href="#quiz"><span class="quick-icon purple">？</span><span>Geography quiz</span><b>›</b></a>
+    </section>
+
+    <section class="dashboard-grid shell">
+      <section class="panel continents-panel" id="continents">
+        <div class="section-heading"><div><span class="section-icon cyan">🌐</span><h2>Continents Explorer</h2></div><a href="#countries" class="text-link">Explore countries →</a></div>
+        <div class="continent-grid">
+          <button class="continent-card africa" data-region="Africa"><span>Africa</span><small>Explore countries</small></button>
+          <button class="continent-card asia" data-region="Asia"><span>Asia</span><small>Explore countries</small></button>
+          <button class="continent-card europe" data-region="Europe"><span>Europe</span><small>Explore countries</small></button>
+          <button class="continent-card north-america" data-region="North America"><span>North America</span><small>Explore countries</small></button>
+          <button class="continent-card south-america" data-region="South America"><span>South America</span><small>Explore countries</small></button>
+          <button class="continent-card oceania" data-region="Oceania"><span>Oceania</span><small>Explore countries</small></button>
+          <button class="continent-card antarctica" data-region="Antarctica"><span>Antarctica</span><small>Research region</small></button>
+        </div>
+      </section>
+
+      <section class="panel facts-panel" id="facts">
+        <div class="section-heading"><div><span class="section-icon gold">ⓘ</span><h2>World Facts</h2></div></div>
+        <div class="fact-list">
+          <div><span class="fact-symbol cyan">🌐</span><span>Countries & territories</span><strong id="facts-country-count">Loading…</strong></div>
+          <div><span class="fact-symbol blue">🌍</span><span>Continents</span><strong>7</strong></div>
+          <div><span class="fact-symbol green">🌊</span><span>World ocean</span><strong>5 named oceans</strong></div>
+          <div><span class="fact-symbol purple">⛰</span><span>Highest point</span><strong>Everest · 8,849 m*</strong></div>
+          <div><span class="fact-symbol coral">🧭</span><span>Latitude range</span><strong>90° N to 90° S</strong></div>
+          <p class="small-note">*Elevation varies slightly by survey and source. Geography facts are presented with source notes.</p>
+        </div>
+      </section>
+
+      <section class="panel featured-panel">
+        <div class="section-heading"><div><span class="section-icon coral">★</span><h2>Featured Country</h2></div><button class="text-link button-link" id="random-country">Surprise me →</button></div>
+        <div class="featured-content" id="featured-country">
+          <div class="featured-placeholder"><span class="loader"></span> Loading country data…</div>
+        </div>
+      </section>
+    </section>
+
+    <section class="lower-grid shell">
+      <section class="panel popular-panel" id="countries">
+        <div class="section-heading"><div><span class="section-icon gold">🏆</span><h2>Explore Countries</h2></div><span class="section-meta" id="country-list-meta">A world of places</span></div>
+        <div class="country-toolbar">
+          <select id="region-filter" aria-label="Filter countries by region"><option value="">All regions</option><option>Africa</option><option>Americas</option><option>Asia</option><option>Europe</option><option>Oceania</option></select>
+          <select id="sort-countries" aria-label="Sort countries"><option value="name">Name A–Z</option><option value="population">Population</option><option value="area">Area</option></select>
+        </div>
+        <div class="country-list" id="country-list"><div class="loading-state">Fetching country records…</div></div>
+        <div class="pagination"><button id="prev-page" disabled>← Previous</button><span id="page-label">Page 1</span><button id="next-page" disabled>Next →</button></div>
+      </section>
+
+      <section class="panel explore-panel" id="geography">
+        <div class="section-heading"><div><span class="section-icon green">🌿</span><h2>Explore Geography</h2></div></div>
+        <div class="feature-links">
+          <a href="#map-section"><span class="feature-thumb thumb-map">🗺</span><span><strong>Interactive World Map</strong><small>Explore places and map layers</small></span><b>›</b></a>
+          <a href="#compare"><span class="feature-thumb thumb-compare">⚖</span><span><strong>Country Comparison</strong><small>Compare size, population & more</small></span><b>›</b></a>
+          <a href="#quiz"><span class="feature-thumb thumb-quiz">？</span><span><strong>Geography Quiz</strong><small>Test your world knowledge</small></span><b>›</b></a>
+          <a href="#islands"><span class="feature-thumb thumb-islands">🏝</span><span><strong>Island Explorer</strong><small>Island countries and territories</small></span><b>›</b></a>
+          <a href="#resources"><span class="feature-thumb thumb-data">📚</span><span><strong>Data & Resources</strong><small>Sources and downloadable records</small></span><b>›</b></a>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel map-panel shell" id="map-section">
+      <div class="section-heading"><div><span class="section-icon cyan">🗺</span><h2>Interactive World Map</h2></div><div class="map-actions"><select id="map-layer" aria-label="Map layer"><option value="street">Street & borders</option><option value="terrain">Terrain</option></select><button id="map-reset" class="secondary-button">Reset view</button></div></div>
+      <p class="section-description">Pan and zoom across the world. Select a country marker or use the country search to open its profile.</p>
+      <div id="world-map" role="application" aria-label="Interactive map of the world"></div>
+      <div class="map-attribution">Map tiles © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · Map view provided by Leaflet</div>
+    </section>
+
+    <section class="panel comparison-panel shell" id="compare">
+      <div class="section-heading"><div><span class="section-icon purple">⚖</span><h2>Country Comparison</h2></div><span class="section-meta">Compare real country data</span></div>
+      <div class="compare-controls"><label>Country A<select id="compare-a"></select></label><span class="versus">VS</span><label>Country B<select id="compare-b"></select></label><button id="compare-button">Compare countries</button></div>
+      <div id="comparison-results" class="comparison-results"><p>Choose two countries and compare their geography and population.</p></div>
+    </section>
+
+    <section class="panel island-panel shell" id="islands">
+      <div class="section-heading"><div><span class="section-icon green">🏝</span><h2>Island & Territory Explorer</h2></div><span class="section-meta">Browse countries and geographic regions</span></div>
+      <p class="section-description">Explore island nations, archipelagos and territories through country records and map searches. Island classifications can vary by source; this section avoids labeling every coastal country as an island.</p>
+      <div class="island-cards">
+        <button class="island-card" data-search="Iceland"><span class="island-art art-iceland">❄</span><strong>Iceland</strong><small>North Atlantic island country</small></button>
+        <button class="island-card" data-search="Japan"><span class="island-art art-japan">🌋</span><strong>Japan</strong><small>East Asian archipelago</small></button>
+        <button class="island-card" data-search="Madagascar"><span class="island-art art-madagascar">🌴</span><strong>Madagascar</strong><small>Large island off southeastern Africa</small></button>
+        <button class="island-card" data-search="New Zealand"><span class="island-art art-nz">🌊</span><strong>New Zealand</strong><small>South Pacific island country</small></button>
+        <button class="island-card" data-search="Maldives"><span class="island-art art-maldives">🏖</span><strong>Maldives</strong><small>Indian Ocean island nation</small></button>
+        <button class="island-card" data-search="Seychelles"><span class="island-art art-seychelles">🌺</span><strong>Seychelles</strong><small>Indian Ocean archipelago</small></button>
+      </div>
+    </section>
+
+    <section class="panel quiz-panel shell" id="quiz">
+      <div class="section-heading"><div><span class="section-icon gold">💡</span><h2>Geography Quiz</h2></div><span class="section-meta">Learn while you explore</span></div>
+      <div class="quiz-content"><div class="quiz-badge">?</div><div class="quiz-question-wrap"><p class="eyebrow">QUESTION <span id="quiz-number">1</span> / 5</p><h3 id="quiz-question">Which country has the largest land area?</h3><div id="quiz-options" class="quiz-options"></div><p id="quiz-feedback" aria-live="polite"></p><button id="quiz-next" class="primary-button" disabled>Next question →</button></div><div class="quiz-score"><strong id="quiz-score">0</strong><small>Correct answers</small><button id="quiz-restart" class="secondary-button">Restart quiz</button></div></div>
+    </section>
+
+    <section class="resources-grid shell" id="resources">
+      <section class="panel resource-card"><div class="section-heading"><div><span class="section-icon cyan">📥</span><h2>Download Country Data</h2></div></div><p>Export country records currently loaded in the explorer for offline research.</p><button id="download-csv" class="primary-button">Download CSV <span>↓</span></button><button id="download-json" class="secondary-button">Download JSON <span>↓</span></button></section>
+      <section class="panel resource-card"><div class="section-heading"><div><span class="section-icon gold">📚</span><h2>Data Sources</h2></div></div><p>Country metadata, map data, and geographical references should be checked against authoritative sources.</p><a class="source-link" href="https://restcountries.com/" target="_blank" rel="noopener">REST Countries · country records ↗</a><a class="source-link" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth · geography data ↗</a><a class="source-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap · map attribution ↗</a></section>
+      <section class="panel resource-card"><div class="section-heading"><div><span class="section-icon green">🧭</span><h2>About WorldAtlas</h2></div></div><p>A geography learning and exploration interface. Data availability, definitions and disputed boundaries can vary by source; always consult the cited references for research or official use.</p><a class="source-link" href="https://www.un.org/geospatial" target="_blank" rel="noopener">UN Geospatial resources ↗</a></section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main shell"><div class="footer-brand"><a class="brand" href="#home"><span class="brand-globe">🌍</span><span>World<span class="brand-accent">Atlas</span></span></a><p>Explore the world. Know our planet.</p></div><div><h3>Explore</h3><a href="#continents">Continents</a><a href="#countries">Countries</a><a href="#islands">Islands & territories</a></div><div><h3>Discover</h3><a href="#map-section">Maps</a><a href="#geography">Geography</a><a href="#quiz">Geography quiz</a></div><div><h3>Resources</h3><a href="#resources">Data sources</a><a href="#resources">Download data</a><a href="https://www.un.org/geospatial" target="_blank" rel="noopener">UN Geospatial</a></div><div class="footer-motto"><strong>One world.</strong><strong class="title-highlight">Endless discoveries.</strong><span>🌍</span></div></div>
+    <div class="footer-bottom shell"><span>© <span id="year"></span> WorldAtlas · Educational geography explorer</span><span>Built with HTML, CSS & JavaScript</span></div>
+  </footer>
+
+  <dialog id="country-dialog" class="country-dialog"><button class="dialog-close" id="dialog-close" aria-label="Close country profile">×</button><div id="country-dialog-content"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="script.js"></script>
+</body>
+</html>
