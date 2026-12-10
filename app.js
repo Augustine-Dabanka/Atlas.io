@@ -1,4 +1,4 @@
-const API='https://restcountries.com/v3.1/all?fields=name,cca2,cca3,capital,region,subregion,continents,population,area,flags,latlng,borders,languages,currencies,timezones,landlocked,maps,independent,status';
+const API='https://raw.githubusercontent.com/mledoze/countries/master/countries.json';
 const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];const state={countries:[],filtered:[],page:1,pageSize:18,quizIndex:0,score:0,answered:false,globe:null,map:null,mapLayers:{}};
 const fmt=n=>Number.isFinite(n)?new Intl.NumberFormat('en-US').format(n):'Not available';const countryName=c=>c?.name?.common||'Unknown';const safe=(v,f='Not available')=>v===undefined||v===null||v===''?f:v;const codeName=c=>c.cca3||c.cca2;
 function toast(msg){const el=$('#toast');if(!el)return;el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)}
