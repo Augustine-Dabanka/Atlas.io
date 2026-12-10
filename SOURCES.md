@@ -17,3 +17,10 @@ Natural Earth: https://www.naturalearthdata.com/about/terms-of-use/
 | Unsplash | Supplementary landscape and coastline photography | Unsplash License | Identify imagery separately from NASA media |
 
 Additional implementation notes: see ATLAS-DATA-NOTES.md.
+
+
+## Planetary surface textures
+Solar System Scope planetary equirectangular textures power the selectable planetary globes. Source: https://www.solarsystemscope.com/textures/. Distributed under Creative Commons Attribution 4.0 International (CC BY 4.0); attribution is displayed in the Explore interface. These are visual surface maps, not precision elevation products.
+
+## Country photography
+Country profile images are discovered from Wikimedia Commons. Each image links to its original source page and displays creator/licence metadata when available. Every file retains its own licence requirements.
