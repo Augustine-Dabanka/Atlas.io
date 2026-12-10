@@ -1,36 +1,50 @@
-# WorldAtlas — HTML / CSS / JavaScript
+# WorldAtlas V2 — Ocean Blue redesign foundation
 
-A responsive geography exploration website built with vanilla HTML, CSS and JavaScript.
+A responsive, multi-page geography platform built with HTML, CSS and vanilla JavaScript. This is a separate redesign branch and does not replace the current production homepage.
 
-## Run it
-Because browser security rules can block data fetching from a file opened directly, run it through a local web server:
+## Pages
 
-- VS Code: install/use Live Server and open `index.html`
-- Python: from this folder run `python -m http.server 8000`, then visit `http://localhost:8000`
-- Any static hosting provider can host the folder as-is
+- `index.html` — mission-led homepage and discovery paths
+- `explore.html` — interactive Earth globe and layer controls
+- `countries.html` — searchable, filterable country directory
+- `country.html?code=GHA` — reusable country profile template
+- `continents.html` — seven-continent directory
+- `islands.html` — island-country starter directory
+- `maps.html` — map room with provider attribution
+- `geography.html` — physical geography topics
+- `compare.html` — country comparison
+- `quiz.html` — interactive geography quiz
+- `sources.html` — datasets, image and map licensing notes
+- `about.html` — project mission and principles
 
-## Working features
-- Responsive navigation, dark/light theme toggle
-- Country search by common name, official name, capital, region and subregion
-- Country directory with region filtering, sorting and pagination
-- Country profile modal with capital, population, area, languages, currencies, time zones, coordinates, landlocked status and borders
-- Featured country and random country action
-- Seven continent exploration cards filter the country directory
-- 3D Earth globe with drag rotation, auto-rotation toggle, zoom in/out and reset view
-- Interactive Leaflet map with country-center markers and street / terrain tile layer switch
-- Country comparison using live dataset fields
-- Geography quiz with scoring, feedback and restart
-- Island and archipelago starter explorer cards
-- Export country records to CSV and JSON
-- Data source links and OpenStreetMap attribution
+## Run locally
 
-## Data and external libraries
-- Country data: REST Countries v3.1 — https://restcountries.com/
-- 3D globe: Globe.gl — https://globe.gl/ (loaded from CDN)
-- Interactive map: Leaflet — https://leafletjs.com/ (loaded from CDN)
-- Standard map tiles: OpenStreetMap — https://www.openstreetmap.org/copyright
-- Terrain tiles: OpenTopoMap — https://opentopomap.org/
-- Geographical data reference: Natural Earth — https://www.naturalearthdata.com/
-- Font: Google Fonts DM Sans and Manrope
+Serve this folder with any static web server. For example: `python -m http.server 8000` and open `http://localhost:8000`. An internet connection is needed for the external datasets, libraries, fonts, NASA image API and map tiles.
 
-The website needs an internet connection to load APIs, libraries, map tiles, globe imagery and fonts. Country statistics depend on the external dataset and should be checked against official sources for academic, legal, political or professional use. Island/territory cards are an editorial starter list, not a complete authoritative inventory of every island.
+## Image policy
+
+The editorial image gallery uses the NASA Image and Video Library API (`https://images-api.nasa.gov`). NASA imagery is generally reusable under NASA media guidelines, but individual records can include third-party material or restrictions. The UI displays item title, credit information and a link to the original NASA source record. Do not assume every NASA-hosted asset is public domain: inspect each record before production/commercial use. NASA logos and insignia are not used.
+
+Guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+## Data and map sources
+
+- Country records: REST Countries v3.1 — https://restcountries.com/
+- Geographic reference data: Natural Earth — https://www.naturalearthdata.com/ (public domain)
+- Map tiles: CARTO basemaps and OpenTopoMap. These are not public-domain imagery; attribution is shown in the map view and provider terms apply.
+- Map library: Leaflet — https://leafletjs.com/
+- Globe library: Globe.gl — https://globe.gl/
+- Icons: Lucide — https://lucide.dev/
+
+## Current implementation limits
+
+- Country facts are loaded from REST Countries and inherit its coverage and update cadence. They are not an authoritative legal/political source.
+- The initial islands directory is explicitly a curated starter list, not a complete inventory of all islands and territories.
+- Globe layer toggles currently provide the interaction framework and user feedback; borders, timezone polygons, elevation, hydrology and city overlays still require dedicated geographic datasets and integration. The UI must not imply these overlays are already rendered.
+- Zooming out reveals a styled solar-system transition panel. Full 3D planetary navigation is a later engineering milestone, not claimed complete in this foundation.
+- Satellite basemap mode is not connected yet.
+- Country boundary geometry, disputed borders and territory status require source-specific data and editorial treatment.
+
+## Quality principles
+
+Consistent Ocean Blue palette (`#002B4C`, `#C0EBFF`, `#F59E71`), reusable Lucide icons, no emoji UI, responsive layouts, no text overflow, semantic HTML, keyboard-friendly controls, reduced-motion support, source transparency and no invented data.
