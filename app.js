@@ -28,4 +28,5 @@ function setupQuiz(){if(!$('#quiz-content'))return;function render(){const q=que
 async function init(){setupShell();const page=document.body.dataset.page;if(['home','countries','country','compare','continents','islands','geography'].includes(page)){await loadCountries()}if(page==='home')setupHome();if(page==='countries')setupDirectory();if(page==='country')setupCountryProfile();if(page==='compare')setupCompare();if(page==='continents')setupContinents();if(page==='islands')setupIslands();if(page==='geography')setupGeography();if(page==='explore')setupGlobe();if(page==='maps')setupMap();if(page==='quiz')setupQuiz();icons()}
 document.addEventListener('DOMContentLoaded',init);
 
-/* Atlas enhancements are linked in the document head and loaded before DOMContentLoaded. */
+/* Load behavior enhancements after the core app. Styles are bundled in styles.css to avoid a flash of the old layout. */
+(function(){var j=document.createElement('script');j.src='atlas-enhancements.js';j.async=true;document.body.appendChild(j);}());
