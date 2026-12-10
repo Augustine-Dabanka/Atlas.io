@@ -44,3 +44,32 @@ body.theme-changing,body.theme-changing *{transition:none!important}.atlas-splas
  .nav-dropdown.open .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:block}
 }
 @media(max-width:560px){.atlas-island-image{height:112px}}
+
+
+/* Atlas.io cinematic motion system — inspired by Terafab's restrained launch-film pacing */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:atlas-page-out .22s ease both}
+::view-transition-new(root){animation:atlas-page-in .48s cubic-bezier(.2,.7,.2,1) both}
+@keyframes atlas-page-out{to{opacity:0;filter:blur(2px)}}
+@keyframes atlas-page-in{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
+.atlas-reveal{opacity:0;transform:translate3d(0,26px,0);filter:blur(3px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--atlas-reveal-delay,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--atlas-reveal-delay,0ms),filter .8s ease var(--atlas-reveal-delay,0ms);will-change:opacity,transform}
+.atlas-reveal.is-visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0);will-change:auto}
+.hero-copy.atlas-reveal{transform:translate3d(0,34px,0)}
+.hero-visual.atlas-reveal{transform:translate3d(0,22px,0) scale(.985)}
+.atlas-hero-image{transform:scale(1.055);animation:atlas-image-settle 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes atlas-image-settle{to{transform:scale(1)}}
+.hero-image-wrap{isolation:isolate}
+.hero-image-wrap:after{background:linear-gradient(0deg,rgba(0,8,15,.84),transparent 58%),linear-gradient(90deg,rgba(0,8,15,.18),transparent 70%)}
+.atlas-reveal .continent-card,.atlas-reveal .feature-card{transition-delay:var(--atlas-reveal-delay,0ms)}
+.nav-dropdown-menu{transform-origin:top left}
+.nav-dropdown.open .nav-dropdown-menu{animation:atlas-menu-enter .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes atlas-menu-enter{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease}
+@media(max-width:850px){.atlas-reveal{transform:translate3d(0,18px,0);filter:none;transition-duration:.55s}.hero-copy.atlas-reveal{transform:translate3d(0,20px,0)}}
+@media(prefers-reduced-motion:reduce){
+ @view-transition{navigation:none}
+ ::view-transition-old(root),::view-transition-new(root){animation:none}
+ .atlas-reveal,.atlas-reveal.is-visible,.hero-copy.atlas-reveal,.hero-visual.atlas-reveal,.atlas-hero-image{opacity:1;transform:none;filter:none;animation:none;transition:none;will-change:auto}
+ .nav-dropdown.open .nav-dropdown-menu{animation:none}
+ a,button{transition:none}
+}
