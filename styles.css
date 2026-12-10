@@ -127,3 +127,7 @@ body[data-page="country"] .profile-detail{min-height:150px}
  body[data-page="home"] .image-editorial .editorial-card:not(:first-child){min-height:220px}
  body[data-page="explore"] .globe-stage{min-height:500px}
 }
+
+.layer-toggle-planned{opacity:.56}
+.layer-toggle-planned small{margin-left:5px;padding:2px 6px;border:1px solid var(--line);border-radius:999px;color:var(--subtle);font-size:8px;letter-spacing:.08em;text-transform:uppercase}
+.layer-toggle-planned input{cursor:not-allowed}
