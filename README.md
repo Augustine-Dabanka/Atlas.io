@@ -16,6 +16,7 @@ A responsive, multi-page geography platform built with HTML, CSS and vanilla Jav
 - `quiz.html` — interactive geography quiz
 - `sources.html` — datasets, image and map licensing notes
 - `about.html` — project mission and principles
+- `contribute.html` — moderated community contribution workflow
 
 ## Run locally
 
@@ -34,24 +35,27 @@ Guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
 - Map tiles: CARTO basemaps and OpenTopoMap. These are not public-domain imagery; attribution is shown in the map view and provider terms apply.
 - Map library: Leaflet — https://leafletjs.com/
 - Globe library: Globe.gl — https://globe.gl/
+- Planetary textures: Solar System Scope — https://www.solarsystemscope.com/textures/ (CC BY 4.0; attribution required)
+- Country profile photography: Wikimedia Commons API; image-level source and licence metadata are displayed when available.
 - Icons: Lucide — https://lucide.dev/
 
 ## Current implementation limits
 
 - Country reference records are sourced from the open mledoze/countries dataset (no API key required), normalized for the site and cached per browser session. Changing statistics remain reference values, not live census data.
 - The initial islands directory is explicitly a curated starter list, not a complete inventory of all islands and territories.
+- Community contributions are submitted through GitHub issue forms and reviewed before manual inclusion. No API key or repository write access is required, but contributors need a GitHub account.
 - Natural Earth country boundary geometry is loaded at 1:110m, 1:50m and 1:10m scales as users zoom. Country borders are rendered on the 3D globe and map room. Time-zone polygons, elevation, hydrology and major-city overlays still require dedicated datasets; the UI must not imply those layers are complete.
-- Zooming out reveals the current space transition scene. The globe supports close country-level zoom and 3D perspective; this is not a full 3D terrain or building model.
+- Zooming out transitions Earth into a progressively darker deep-space view. The same globe can load global surface maps for Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune and the Moon. These are global texture maps, not high-resolution spacecraft terrain tiles or a physically scaled solar-system simulation.
 - Satellite basemap mode uses Esri World Imagery with provider attribution; provider terms apply.
 - Country boundary geometry, disputed borders and territory status require source-specific data and editorial treatment.
 
 ## UX and performance refinements
 
 - Compact dropdown navigation groups related pages and remains keyboard-accessible.
-- First-visit welcome panel, brief splash screen, theme transitions and page-exit motion respect reduced-motion preferences.
+- The intrusive splash and first-visit welcome modal have been removed. Theme changes are immediate rather than using blanket transitions. Enhancement styles are bundled into the primary stylesheet to prevent the late old-layout flash.
 - Country and editorial images use lazy loading and asynchronous decoding.
 - The quiz includes a larger randomized question bank.
 
 ## Quality principles
 
-Consistent Ocean Blue palette (`#002B4C`, `#C0EBFF`, `#F59E71`), reusable Lucide icons, no emoji UI, responsive layouts, no text overflow, semantic HTML, keyboard-friendly controls, reduced-motion support, source transparency and no invented data.
+Dark gold, red, blue and ice palette, reusable Lucide icons, no emoji UI, responsive layouts, no text overflow, semantic HTML, keyboard-friendly controls, reduced-motion support, source transparency and no invented data.
