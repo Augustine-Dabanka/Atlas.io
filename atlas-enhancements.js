@@ -44,21 +44,32 @@ function welcome(){}
 function transitions(){
  addEventListener('pageshow',()=>document.body.classList.remove('is-leaving'));
  if(!reduced){
-  const revealTargets='.hero-copy,.hero-visual,.intro-strip,.section-heading,.feature-card,.continent-card,.editorial-card,.country-card,.topic-card,.profile-detail,.profile-stat,.profile-detail,.island-item,.source-list article,.about-principles article,.quiz-panel,.map-room-main,.layer-panel';
-  const nodes=$$(revealTargets);
-  nodes.forEach((el,i)=>{if(el.closest('.site-header,.site-footer'))return;el.classList.add('atlas-reveal');el.style.setProperty('--atlas-reveal-delay',Math.min((i%4)*85,255)+'ms')});
-  if('IntersectionObserver'in window){
-   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
-   nodes.forEach(el=>{if(el.classList.contains('atlas-reveal'))observer.observe(el)});
-  }else nodes.forEach(el=>el.classList.add('is-visible'));
+  const selector='.hero-copy,.hero-visual,.intro-strip,.section-heading,.feature-card,.continent-card,.editorial-card,.country-card,.topic-card,.profile-detail,.profile-stat,.island-item,.source-list article,.about-principles article,.quiz-panel,.map-room-main,.layer-panel';
+  let observer=null;
+  const reveal=()=>{
+   const nodes=$$(selector).filter(el=>!el.classList.contains('atlas-reveal')&&!el.closest('.site-header,.site-footer'));
+   nodes.forEach((el,i)=>{el.classList.add('atlas-reveal');el.style.setProperty('--atlas-reveal-delay',Math.min((i%4)*85,255)+'ms')});
+   if(!nodes.length)return;
+   if('IntersectionObserver'in window){
+    if(!observer)observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+    nodes.forEach(el=>observer.observe(el));
+   }else nodes.forEach(el=>el.classList.add('is-visible'));
+  };
+  reveal();
+  window.addEventListener('atlas:content-ready',reveal);
   const hero=$('.hero-image-wrap img');if(hero)hero.classList.add('atlas-hero-image');
+  if(document.body.dataset.page==='home'){
+   const progress=document.createElement('div');progress.className='atlas-reading-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
+   let ticking=false;
+   addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+(max>0?scrollY/max:0)+')';ticking=false})},{passive:true});
+  }
  }
  document.addEventListener('click',e=>{
   const a=e.target.closest('a[href]');
   if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank'||a.hasAttribute('download')||reduced)return;
   const u=new URL(a.href,location.href);
   if(u.origin!==location.origin||!u.pathname.endsWith('.html')||u.pathname===location.pathname)return;
-  if(document.startViewTransition){return}
+  if(document.startViewTransition)return;
   e.preventDefault();document.body.classList.add('is-leaving');setTimeout(()=>location.href=u.href,180);
  });
 }
