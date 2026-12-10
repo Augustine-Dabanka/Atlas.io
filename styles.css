@@ -16,3 +16,31 @@ body.theme-changing,body.theme-changing *{transition:none!important}.atlas-splas
 .space-transition{position:absolute;z-index:6;left:16px;right:16px;bottom:72px;max-width:640px;margin:auto;padding:18px 20px;border:1px solid rgba(216,180,106,.34);border-radius:13px;background:rgba(8,13,20,.94);color:#F3F5F7;box-shadow:0 18px 50px rgba(0,0,0,.38);backdrop-filter:blur(14px)}.space-copy h2{margin:4px 0 3px;font:700 22px var(--font-display)}.space-copy p{margin:0 0 12px;color:#B3C1CC;font-size:12px;line-height:1.55}.planet-picker{display:flex;flex-wrap:wrap;gap:7px}.planet-picker button{padding:7px 10px;border:1px solid rgba(215,241,255,.2);border-radius:7px;background:#152333;color:#EAF3F8;font-size:11px}.planet-picker button.active,.planet-picker button:hover{border-color:var(--gold);background:#3A3020;color:#F7E6B9}.planet-credit{display:block;margin-top:9px;color:#9AAAB7;font-size:9px}
 .country-photo-feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(160px,.65fr);gap:0;margin:20px 0 26px;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:var(--surface)}.country-photo-feature img{width:100%;height:250px;object-fit:cover}.country-photo-feature figcaption{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:18px}.country-photo-feature figcaption strong{font:700 18px var(--font-display)}.country-photo-feature figcaption span,.country-photo-feature figcaption a{font-size:11px;color:var(--muted)}.country-photo-feature figcaption a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.country-photo-feature{grid-template-columns:1fr}.country-photo-feature img{height:190px}.space-transition{bottom:68px;padding:14px}.globe-country-label{left:10px;top:52px}}
+
+
+/* Atlas.io navigation, image cards and accessible interaction polish */
+.nav-home,.nav-dropdown-trigger{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:35px;padding:7px 9px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:600 11px var(--font-body);white-space:nowrap;cursor:pointer}
+.nav-home svg,.nav-dropdown-trigger svg{width:14px;height:14px}
+.nav-home:hover,.nav-dropdown-trigger:hover,.nav-home.active,.nav-dropdown-trigger.current,.nav-dropdown.open>.nav-dropdown-trigger{background:rgba(36,97,139,.22);color:var(--ice)}
+.nav-dropdown{position:relative}
+.nav-dropdown-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:210px;padding:7px;border:1px solid var(--line);border-radius:11px;background:var(--surface);box-shadow:0 18px 45px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .16s,transform .16s,visibility .16s;z-index:1100}
+.nav-dropdown.open .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.nav-dropdown-link{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:7px;color:var(--muted);font-size:12px}
+.nav-dropdown-link svg{width:15px;height:15px;color:var(--gold)}
+.nav-dropdown-link:hover,.nav-dropdown-link.active{background:var(--surface-2);color:var(--text)}
+.nav-chevron{width:11px!important;height:11px!important;opacity:.65;transition:transform .16s}
+.nav-dropdown.open .nav-chevron{transform:rotate(180deg)}
+.continent-card{isolation:isolate}
+.continent-card .atlas-card-image{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:.58;transition:transform .35s,opacity .35s}
+.continent-card:hover .atlas-card-image{transform:scale(1.04);opacity:.72}
+.atlas-image-credit{position:absolute;top:10px;right:10px;z-index:2;padding:4px 7px;border:1px solid rgba(255,255,255,.2);border-radius:5px;background:rgba(5,13,21,.72);color:#F3F5F7;font-size:8px;letter-spacing:.04em}
+.island-item{position:relative;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.atlas-island-image{width:100%;height:132px;object-fit:cover;border-radius:8px;background:var(--surface-2)}
+.island-item .atlas-image-credit{top:12px;right:12px}
+@media(max-width:1100px){.nav-home,.nav-dropdown-trigger{padding-inline:7px;font-size:10px}.nav-dropdown-trigger{gap:5px}}
+@media(max-width:850px){
+ .nav-home,.nav-dropdown-trigger{width:100%;justify-content:flex-start;padding:11px 10px;font-size:12px}
+ .nav-dropdown-menu{position:static;display:none;min-width:0;margin:4px 0 4px 8px;box-shadow:none;opacity:1;visibility:visible;transform:none;transition:none}
+ .nav-dropdown.open .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:block}
+}
+@media(max-width:560px){.atlas-island-image{height:112px}}
