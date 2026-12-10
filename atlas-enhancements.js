@@ -41,7 +41,27 @@ function setupNav(){
  if(window.lucide)lucide.createIcons();
 }
 function welcome(){}
-function transitions(){addEventListener('pageshow',()=>document.body.classList.remove('is-leaving'));document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank'||a.hasAttribute('download')||reduced)return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!u.pathname.endsWith('.html')||u.pathname===location.pathname)return;e.preventDefault();document.body.classList.add('is-leaving');setTimeout(()=>location.href=u.href,140)})}
+function transitions(){
+ addEventListener('pageshow',()=>document.body.classList.remove('is-leaving'));
+ if(!reduced){
+  const revealTargets='.hero-copy,.hero-visual,.intro-strip,.section-heading,.feature-card,.continent-card,.editorial-card,.country-card,.topic-card,.profile-detail,.profile-stat,.profile-detail,.island-item,.source-list article,.about-principles article,.quiz-panel,.map-room-main,.layer-panel';
+  const nodes=$$(revealTargets);
+  nodes.forEach((el,i)=>{if(el.closest('.site-header,.site-footer'))return;el.classList.add('atlas-reveal');el.style.setProperty('--atlas-reveal-delay',Math.min((i%4)*85,255)+'ms')});
+  if('IntersectionObserver'in window){
+   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+   nodes.forEach(el=>{if(el.classList.contains('atlas-reveal'))observer.observe(el)});
+  }else nodes.forEach(el=>el.classList.add('is-visible'));
+  const hero=$('.hero-image-wrap img');if(hero)hero.classList.add('atlas-hero-image');
+ }
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');
+  if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank'||a.hasAttribute('download')||reduced)return;
+  const u=new URL(a.href,location.href);
+  if(u.origin!==location.origin||!u.pathname.endsWith('.html')||u.pathname===location.pathname)return;
+  if(document.startViewTransition){return}
+  e.preventDefault();document.body.classList.add('is-leaving');setTimeout(()=>location.href=u.href,180);
+ });
+}
 async function boundaries(s){if(!geoCache.has(s))geoCache.set(s,nativeFetch(geoURL[s],{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('Boundary data unavailable');return r.json()}).then(x=>x.features||[]));return geoCache.get(s)}
 const bname=f=>{const p=f.properties||{};return p.ADMIN||p.NAME||p.name||p.SOVEREIGNT||'Territory'},scale=z=>z>=7?10:z>=4?50:110;
 function getMap(){return window.__atlasMapRoom||null}
