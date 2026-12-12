@@ -62,3 +62,5 @@ Guidance: https://www.nasa.gov/nasa-brand-center/images-and-media/
 ## Quality principles
 
 Dark gold, red, blue and ice palette, reusable Lucide icons, no emoji UI, responsive layouts, no text overflow, semantic HTML, keyboard-friendly controls, reduced-motion support, source transparency and no invented data.
+
+- `country-history.html` — country timelines, historical stories, interactive map, comparison and quizzes (`country-history.css` / `country-history.js`).
