@@ -16,7 +16,7 @@ function setupNav(){
   {name:'Explore',icon:'compass',links:[['explore.html','Interactive globe','earth'],['maps.html','Maps','map'],['geography.html','Geography','mountain']]},
   {name:'Places',icon:'map-pinned',links:[['countries.html','Countries','flag'],['continents.html','Continents','globe-2'],['islands.html','Islands & territories','waves']]},
   {name:'Learn',icon:'graduation-cap',links:[['compare.html','Compare countries','columns-3'],['quiz.html','Geography quiz','graduation-cap']]},
-  {name:'More',icon:'book-open',links:[['about.html','About Atlas.io','info'],['sources.html','Data & sources','book-open-check'],['contribute.html','Contribute','users']]}
+  {name:'More',icon:'book-open',links:[['about.html','About Atlas.io','info'],['sources.html','Data & sources','book-open-check'],['contribute.html','Contribute','users'],['country-history.html','Country history','history']]}
  ];
  nav.innerHTML='';
  const home=document.createElement('a');home.href='index.html';home.className='nav-home'+(current==='index.html'?' active':'');home.innerHTML='<i data-lucide="house"></i><span>Home</span>';home.setAttribute('aria-label','Atlas.io home');nav.append(home);
