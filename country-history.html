@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<!--
+WORLDATLAS PERMANENT PROJECT RULEBOOK
+This project must follow these rules during all future design, implementation, review,
+refactoring, testing, and deployment work. These rules are project requirements, not
+optional suggestions.
+
+1. PRODUCT DIRECTION
+- Preserve the interactive global geography and exploration product direction.
+- Do not turn the project into a generic education website or add unrelated features.
+- Keep the approved twelve-page information architecture and established product trajectory.
+- Treat new features as extensions of the atlas, not reasons to replace its core purpose.
+
+2. DESIGN QUALITY
+- No AI-slop, generic templates, random card grids, excessive gradients/glows, emoji
+  navigation, fake statistics, or placeholders presented as finished content.
+- Every page must feel intentionally designed, professionally aligned, and production-ready.
+- Maintain consistent typography, spacing, radii, icons, navigation, controls, cards,
+  tables, forms, and interaction states across the entire product.
+- Approved palette:
+  Ocean Blue #002B4C; Ice Effect #C0EBFF; Summer Orange #F59E71;
+  Deep Space #071522; Soft White #FAF7F2.
+- Preserve strong, modern headings and readable body typography.
+- Motion and transitions must be purposeful, smooth, accessible, and inspired by premium
+  scientific/space-exploration interfaces. Never use flashing or motion for decoration alone.
+
+3. RESPONSIVE LAYOUT
+- Design mobile-first and verify phone, tablet, and desktop layouts.
+- Prevent horizontal overflow, clipped content, overlapping controls, and inconsistent alignment.
+- Keep the globe/map centered and map controls unobtrusive.
+- Ensure touch targets, text, navigation, tables, and charts remain usable on small screens.
+
+4. IMAGES, MEDIA, AND ATTRIBUTION
+- Use genuine, relevant images with appropriate usage rights.
+- Prefer verified public-domain or openly licensed sources such as NASA and Wikimedia Commons
+  where suitable; verify the specific asset's license and source URL.
+- Do not use fabricated imagery as factual evidence or use irrelevant stock imagery as filler.
+- Optimize assets, provide meaningful alt text, and include attribution where required.
+- Never claim an image is public domain or freely reusable without checking its license.
+
+5. FUNCTIONALITY
+- Every visible control must perform its advertised action.
+- No dead buttons, fake search, broken links, pretend loading states, or demo functionality
+  presented as production functionality.
+- Search, filters, menus, navigation, maps, globe controls, quizzes, comparisons, and forms
+  must be connected to real working behavior and handle empty/error states.
+
+6. GEOGRAPHICAL AND HISTORICAL ACCURACY
+- Do not invent facts, statistics, coordinates, borders, country details, or historical events.
+- Distinguish sovereign states from dependencies, territories, and other geographic entities.
+- Represent disputed borders and sovereignty claims responsibly and with suitable context.
+- Cite and date important statistics and sourced claims.
+- Label estimates, uncertainty, missing information, and differing definitions honestly.
+- Do not silently replace source material with unsupported general knowledge.
+
+7. GLOBE AND MAP INTEGRITY
+- User interaction must pause automatic globe rotation; do not fight the user's input.
+- Show relevant country labels and boundaries on selection and at suitable zoom levels.
+- Map layers must be independently controllable and must reflect their actual state.
+- Prevent label collisions and use appropriate map projections and geographic geometry.
+- Handle small islands and territories deliberately rather than silently omitting them.
+- Zooming out must progressively reveal space, the Moon, and planets; zooming back in must
+  restore the Earth view. Do not fake this transition with unrelated background swaps.
+- Map interactions must remain coherent across mouse, keyboard, and touch input.
+
+8. PERFORMANCE AND RESILIENCE
+- Use progressive loading, lazy-loaded images, optimized map data/textures, and sensible caching.
+- Avoid unnecessary dependencies, repeated renders, duplicate network requests, and oversized
+  assets or scripts.
+- Use suitable geographic data structures and levels of detail for different zoom levels.
+- Handle failed requests and unavailable assets gracefully.
+- Test performance on lower-powered mobile devices, not only desktop hardware.
+
+9. ARCHITECTURE AND CODE QUALITY
+- Prefer reusable components, shared styles, and structured data over duplicated markup/content.
+- Avoid giant scripts, duplicated country records, dead code, and fragile global state.
+- Use focused functions, meaningful names, clear boundaries, and explicit error handling.
+- Document important architectural and geographic-data decisions.
+- Inspect existing dependencies, working features, and known breakages before modifying code.
+- Preserve working systems unless a change is justified and verified.
+
+10. DATA AND DESTRUCTIVE CHANGES
+- Never clear, overwrite, or destructively migrate a database, dataset, page, or application
+  without a justified and reversible plan.
+- Back up affected data and verify the migration/rollback strategy before destructive work.
+- Keep source data traceable and avoid duplicating the same country facts in multiple places.
+
+11. ACCESSIBILITY
+- Use semantic HTML, keyboard-accessible controls, visible focus states, meaningful labels,
+  appropriate contrast, and reduced-motion support.
+- Do not communicate essential information through color alone.
+- Give interactive maps and visualizations accessible names and keyboard alternatives.
+
+12. TESTING AND ITERATION
+- For significant changes: inspect, diagnose, plan, implement, test, identify failures,
+  iterate, rebuild, and test again before declaring success.
+- Test initial loading, navigation, search, filters, maps/globe, labels, layers, images,
+  quizzes, comparisons, responsive layouts, keyboard access, console errors, network failures,
+  and the production build as applicable.
+- A successful build does not prove that the application works correctly.
+- Report what is implemented, tested, partially implemented, unimplemented, or blocked.
+- Never claim a test passed unless it was actually run and its result checked.
+
+13. GITHUB WORKFLOW
+- Work on a feature branch; never push unfinished work directly to main.
+- Commit the actual changes and push the branch.
+- Create a real pull request targeting main and provide its actual URL.
+- Verify the PR contains the intended files and changes.
+- Do not invent a branch, commit, PR, review, merge, or deployment status.
+- Wait for the user's merge unless the user explicitly authorizes another workflow.
+
+14. VERCEL WORKFLOW
+- Inspect the preview deployment, build status, and build logs.
+- Fix build errors and test the preview's key pages and interactions.
+- A successful Vercel build is not proof that the deployed website is fully functional.
+- Clearly distinguish build verification from browser-level application verification.
+
+15. PRODUCT DECISIONS
+- Avoid asking questions whose answers have already been established.
+- Make sound technical decisions when requirements are clear; ask only when a decision
+  materially affects product direction, data integrity, cost, or user experience.
+- Do not change the approved product direction without explicit user approval.
+- New features must preserve design consistency, accuracy, performance, accessibility,
+  existing functionality, and mobile usability.
+
+16. TRANSPARENCY
+- Be exact about what changed and what remains.
+- Never overstate progress, completeness, accuracy, test coverage, or deployment status.
+- Flag assumptions, data gaps, licensing uncertainty, and external dependencies.
+
+17. FINAL COMPLETION CHECKLIST
+Before calling a substantial task complete, verify:
+[ ] Functionality works as specified.
+[ ] Geographic and historical content is accurate and appropriately sourced.
+[ ] The design system is consistent.
+[ ] Layout and alignment are professional.
+[ ] Mobile, tablet, and desktop have been checked.
+[ ] Performance and failure handling have been considered.
+[ ] Images and content are genuine, relevant, and properly licensed/attributed.
+[ ] Existing working functionality has been preserved.
+[ ] Relevant tests and the build have actually been run.
+[ ] Code and data structures remain maintainable.
+
+GUIDING PRINCIPLE
+QUALITY BEFORE QUANTITY. FUNCTIONALITY BEFORE DECORATION. ACCURACY BEFORE APPEARANCE.
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("ch_theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas.io | Country History, timelines & geography</title>
+<meta name="claude:search" content="Country History: an offline world atlas and history guide in an ocean-blue design. Spin and zoom a globe to country borders, browse and search about 190 countries, read timelines and stories, compare two countries side by side, and play flag, event and continent quizzes. Includes a pannable, zoomable world map. Light and dark themes.">
+<meta name="description" content="Explore the history of countries around the world with timelines, swipeable stories, maps and quizzes. Turn the globe and pick a continent to begin.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f6f5c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1815" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Country History">
+<meta property="og:description" content="Explore the history of countries around the world with timelines, swipeable stories, maps and quizzes. Turn the globe and pick a continent to begin.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Country History">
+<meta name="twitter:description" content="Explore the history of countries around the world with timelines, swipeable stories, maps and quizzes. Turn the globe and pick a continent to begin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23145aa8'/%3E%3Cpath d='M30 30q14-10 26 2t4 22-18 14-14-20z' fill='%23668f48'/%3E%3Cpath d='M58 62q10-4 16 6t-8 14z' fill='%23b3a05a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="atlas-enhancements.css">
+<link rel="stylesheet" href="country-history.css">
+
+</head>
+<body>
+<noscript><div class="noscript"><h1>Country History</h1><p>This site needs JavaScript to show the globe, timelines and quizzes. Please enable JavaScript and reload the page.</p></div></noscript>
+<header class="sh"><a class="br" href="index.html" aria-label="Back to WorldAtlas home"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="14"/><ellipse cx="16" cy="16" rx="6" ry="14"/><path d="M2 16h28"/></svg>Country History</a><nav class="nv" id="nv" aria-label="Main"><a href="index.html" data-v="atlas">WorldAtlas</a><a href="#home" data-v="home">Globe</a><a href="#countries" data-v="countries">Countries</a><a href="#compare" data-v="compare">Compare</a><a href="#maps" data-v="maps">Maps</a><a href="#quiz" data-v="quiz">Quiz</a><div class="mn"><button type="button" class="mnb" id="mnb" aria-expanded="false" aria-haspopup="true" aria-controls="mnm">More</button><div class="mnm" id="mnm"><a href="#continents" data-v="continents">Continents</a><a href="#islands" data-v="islands">Island countries</a><a href="#geography" data-v="geography">Geography</a><a href="#about" data-v="about">About</a><a href="#sources" data-v="sources">Sources</a></div></div></nav><button type="button" class="mb" id="mb" aria-expanded="false" aria-controls="nv">Menu</button></header>
+<div id="splash" aria-hidden="true"><b>Country History</b></div>
+<button type="button" id="tgl" aria-label="Switch theme"></button>
+
+<div class="bg" id="bg" aria-hidden="true"></div>
+<main id="main">
+<section id="home">
+<h1 class="hero">Zoom into the world. Read its history.</h1>
+<p class="lead">Spin the globe, zoom in to country borders, then open a country for its timeline, stories and a quiz.</p>
+<form class="sb" id="hs" role="search"><input id="hq" type="search" list="cl" placeholder="Search a country" aria-label="Search countries" autocomplete="off"><datalist id="cl"></datalist><button class="cta" type="submit">Search</button></form>
+<div class="stats" id="stats"></div>
+<div class="gl">
+<div class="gwrap">
+<svg id="globe" viewBox="0 0 400 400" role="group" aria-label="Interactive globe. Drag to turn it and tap a continent to select it.">
+<defs>
+<radialGradient id="oc" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="#2f8fd8"/><stop offset=".5" stop-color="#145aa8"/><stop offset="1" stop-color="#06285e"/></radialGradient>
+<radialGradient id="at" cx="50%" cy="50%" r="50%"><stop offset=".89" stop-color="#8fd0ff" stop-opacity=".6"/><stop offset="1" stop-color="#8fd0ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="sp" cx="31%" cy="25%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="gs" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="sh" cx="36%" cy="30%" r="85%"><stop offset=".42" stop-color="#020b1c" stop-opacity="0"/><stop offset=".78" stop-color="#020b1c" stop-opacity=".4"/><stop offset="1" stop-color="#020b1c" stop-opacity=".82"/></radialGradient>
+<filter id="gblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.4"/></filter><clipPath id="gclip"><circle cx="200" cy="200" r="170"/></clipPath>
+</defs>
+<ellipse cx="200" cy="386" rx="130" ry="11" fill="url(#gs)" pointer-events="none"/>
+<circle cx="200" cy="200" r="186" fill="url(#at)" pointer-events="none"/>
+<circle cx="200" cy="200" r="170" fill="url(#oc)"/>
+<g clip-path="url(#gclip)" pointer-events="none"><path id="ghalo" fill="none" stroke="#6fe0d4" stroke-opacity=".38" stroke-width="7" stroke-linejoin="round"/></g>
+<g id="grat"></g>
+<g id="land"></g>
+<g clip-path="url(#gclip)" pointer-events="none"><g id="gcloud" fill="#fff" filter="url(#gblur)"></g></g>
+<g id="cb" clip-path="url(#gclip)" style="display:none"></g><g id="pins"></g>
+<circle cx="200" cy="200" r="170" fill="url(#sh)" pointer-events="none"/>
+<circle cx="200" cy="200" r="170" fill="url(#sp)" pointer-events="none"/>
+<circle cx="200" cy="200" r="170" fill="none" style="stroke:var(--line)" stroke-width="1.5" pointer-events="none"/>
+</svg>
+<p class="hint">Drag to turn. Scroll or pinch to zoom in to country borders.</p>
+<div class="zbar"><button type="button" class="zb" id="zout" aria-label="Zoom out">−</button><button type="button" class="zb" id="zrs">Reset</button><button type="button" class="zb" id="zin" aria-label="Zoom in">+</button></div>
+</div>
+<div class="gp">
+<div class="cchips" id="cchips" role="group" aria-label="Continents"></div>
+<div id="cpanel" aria-live="polite"></div>
+<button type="button" class="cta" id="rand">Surprise me</button>
+</div>
+</div>
+<p class="note" id="hn"></p>
+</section>
+<div id="app" hidden>
+<div class="top">
+<button type="button" class="next homeb" id="goHome">Back to home</button>
+<div id="picker" hidden></div><label class="sr" for="csel">Country</label><select class="csel" id="csel"></select>
+</div>
+<div class="flag" id="flag"></div>
+<div class="chead"><svg class="bigflag" id="bf" viewBox="0 0 300 200" role="img" aria-label="Flag"></svg><div><h1 id="name"></h1><div class="meta" id="meta"></div></div></div>
+<p class="over" id="over"></p>
+<svg class="rmap" id="cmap" role="group" aria-label="Map of the selected country" hidden></svg>
+<svg class="loc" id="loc" viewBox="0 0 360 180" role="img" aria-label="Approximate location on a world grid"></svg>
+<div class="tabs" role="group" aria-label="View">
+<button type="button" class="chip" id="vt" aria-pressed="true">Timeline</button>
+<button type="button" class="chip" id="vs" aria-pressed="false">Stories</button>
+<button type="button" class="chip" id="vr" aria-pressed="false" hidden>Regions</button>
+<button type="button" class="chip" id="vx" aria-pressed="false" hidden>States</button>
+<button type="button" class="chip" id="vp" aria-pressed="false">Places</button>
+</div>
+<ol id="tl"></ol>
+<div id="story" hidden>
+<div class="story" id="card"></div>
+<div class="nav"><button type="button" class="next" id="prev">Back</button><span id="dots"></span><button type="button" class="next" id="fwd">Next</button></div>
+</div>
+<div id="places" hidden><ul class="sub" id="pl"></ul></div>
+<div id="states" hidden>
+<p class="d" id="sn"></p>
+<input class="sf" id="sf" type="search" placeholder="Filter by name or capital" aria-label="Filter states">
+<ul class="sub" id="sl"></ul>
+</div>
+<div id="regions" hidden>
+<p class="d">Ghana has 16 regions. Six of them were created after a 2018 referendum.</p>
+<div class="rg" id="rg"></div>
+<div class="story" id="rd"></div>
+</div>
+<section class="quiz" aria-live="polite">
+<h2>Test yourself</h2>
+<div id="q"></div>
+<div class="row"><span id="score"></span><button type="button" class="next" id="next" hidden>Next question</button></div>
+</section>
+<p class="note">Maps show present-day locations, not historical borders. Flags are simplified. Dates are widely cited; "c." marks approximate ones.</p>
+</div>
+<section id="directory" class="vh" hidden><h1>Countries</h1><p class="lead">Search and filter every country in the atlas.</p><div class="dtools"><input id="dq" type="search" placeholder="Search by name" aria-label="Search by name"><select id="dc" aria-label="Continent"></select><span class="meta" id="dn"></span></div><div class="dg" id="dg"></div><button type="button" class="next" id="dmore">Show more</button></section>
+<section id="compare" class="vh" hidden><h1>Compare</h1><p class="lead">Pick two countries to see their records side by side.</p><div class="cmpsel"><select id="ca" aria-label="First country"></select><select id="cb2" aria-label="Second country"></select></div><table class="ct2" id="ctab"></table></section>
+<section id="quizpage" class="vh" hidden><h1>Quiz</h1><p class="lead">Ten questions on flags, events and continents.</p><div class="quiz"><div class="pbar"><i id="qp"></i></div><div id="qq"></div><div class="row"><span id="qs"></span><button type="button" class="next" id="qn" hidden>Next</button></div></div></section>
+<section id="mapspage" class="vh" hidden><h1>World map</h1><p class="lead">Drag to pan, scroll or pinch to zoom. Tap a country to open its history. Dots mark small countries.</p><div class="dtools"><select id="mj" aria-label="Jump to a country"></select><button type="button" class="next" id="mi">Zoom in</button><button type="button" class="next" id="mo">Zoom out</button><button type="button" class="next" id="mr">Reset</button></div><svg id="wm" class="wm" viewBox="0 0 360 180" role="group" aria-label="World map"></svg></section>
+<section id="continents" class="vh" hidden><h1>Continents</h1><p class="lead">Country counts come from the countries in this atlas. Choose a continent to see them.</p><div class="cg" id="cgrid"></div></section>
+<section id="islands" class="vh" hidden><h1>Island countries</h1><p class="lead">Sovereign states made up of one or more islands. A few, like Ireland, Indonesia and Papua New Guinea, share an island with another territory or country.</p><div class="dg" id="ig"></div><p class="note">This list covers only the island countries present in this atlas, so it may be incomplete.</p></section>
+<section id="geography" class="vh prose" hidden><h1>Geography basics</h1><div class="cg"><div class="cc"><b>Latitude and longitude</b><span>Latitude measures distance north or south of the equator. Longitude measures distance east or west of the prime meridian. Together they give every place a unique coordinate.</span></div><div class="cc"><b>Plate tectonics</b><span>Earth's outer shell is split into plates that move slowly. Where they collide, pull apart or slide past each other, mountains, volcanoes and earthquakes are most common.</span></div><div class="cc"><b>Climate zones</b><span>Climate follows latitude, altitude, ocean currents and distance from the sea. That is why places at the same latitude can feel very different.</span></div><div class="cc"><b>River basins</b><span>A drainage basin is all the land whose water flows to one river. Basins often cross borders, so rivers shape how neighbouring countries share water.</span></div><div class="cc"><b>Map projections</b><span>A flat map must stretch the round Earth somewhere. Every projection distorts area, shape, distance or direction, so the choice depends on what the map is for.</span></div></div></section>
+<section id="about" class="vh prose" hidden><h1>About</h1><p>Country History is a geography and history atlas. You can turn and zoom a globe to country borders, pan a world map, read a timeline for each country, compare two countries and test yourself.</p><p>It aims to be accurate and to say plainly when it isn't. Country outlines are simplified, event dates come from the source data bundled in the page, and the Sources page lists what is and isn't included.</p></section>
+<section id="sources" class="vh prose" hidden><h1>Sources and limits</h1><p>All country data, timelines, places and flags are written into this page, so it works without a connection. Dates are widely cited; "c." marks approximate ones. Flags are simplified redraws.</p><p>Maps show present-day locations and simplified outlines, not historical borders. Treat borders as approximate, especially at high zoom and in disputed areas.</p><p>Live data from outside services, such as population statistics, satellite imagery and street map tiles, is not included because published pages can't load it.</p></section>
+</main>
+<footer class="sf2">Country History. Maps show present-day locations, not historical borders.</footer>
+
+
+
+
+<script>
+(function(){
+var H=document.documentElement,tg=document.getElementById("tgl");
+function dark(){var t=H.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+function sync(){tg.innerHTML=dark()?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';tg.setAttribute("aria-label",dark()?"Switch to light theme":"Switch to dark theme")}
+try{var t=localStorage.getItem("ch_theme");if(t)H.setAttribute("data-theme",t)}catch(e){}
+tg.onclick=function(){H.classList.add("tx");var n=dark()?"light":"dark";H.setAttribute("data-theme",n);try{localStorage.setItem("ch_theme",n)}catch(e){}sync();setTimeout(function(){H.classList.remove("tx")},450)};sync();
+var os=show;show=function(c){os(c);document.getElementById("csel").value=c;[].forEach.call(document.getElementById("tl").children,function(l,i){l.style.animationDelay=Math.min(i,10)*35+"ms"})};
+document.getElementById("csel").value=cur;
+/* globe zoom + borders */
+window.ZM=1;var cb=document.getElementById("cb"),SP={},E={};
+function polys(c){if(SP[c])return SP[c];var p=c==="Australia"?CT.Oceania.p.slice(0,2).map(pm):SHP[c]&&SHP[c].map(pm);return SP[c]=p?p.map(densA):[]}
+names.forEach(function(c){if(!polys(c).length)return;var g=document.createElementNS(NS,"g"),p=document.createElementNS(NS,"path"),t=document.createElementNS(NS,"title"),x=document.createElementNS(NS,"text");p.dataset.c=c;t.textContent=c;p.appendChild(t);x.textContent=c;g.appendChild(p);g.appendChild(x);cb.appendChild(g);E[c]={g:g,p:p,x:x}});
+function setZ(z){ZM=Math.max(1,Math.min(16,z));var s=400/ZM,o=(400-s)/2;sv.setAttribute("viewBox",o+" "+o+" "+s+" "+s);sv.style.touchAction=ZM>1?"none":"pan-y";spin=false;dirty=true}
+var od=draw;draw=function(){od();var on=ZM>2;cb.style.display=on?"":"none";if(!on)return;
+var m=200/ZM+30;names.forEach(function(c){var e=E[c];if(!e)return;var q=pr(C[c][0],C[c][1]);if(!q[2]||Math.abs(q[0]-200)>m||Math.abs(q[1]-200)>m){e.g.style.display="none";return}e.g.style.display="";e.p.setAttribute("d",landPath(polys(c)));e.x.setAttribute("x",q[0].toFixed(1));e.x.setAttribute("y",q[1].toFixed(1));e.x.style.display=ZM>3.5?"":"none";e.x.style.fontSize=(5/Math.sqrt(ZM)).toFixed(2)+"px"})};
+sv.addEventListener("wheel",function(e){e.preventDefault();setZ(ZM*(e.deltaY<0?1.18:1/1.18))},{passive:false});
+document.getElementById("zin").onclick=function(){setZ(ZM*1.6)};document.getElementById("zout").onclick=function(){setZ(ZM/1.6)};document.getElementById("zrs").onclick=function(){setZ(1)};
+var pd=0;function td(e){return Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)}
+sv.addEventListener("touchstart",function(e){if(e.touches.length===2)pd=td(e)},{passive:true});
+sv.addEventListener("touchmove",function(e){if(e.touches.length===2&&pd){var d=td(e);setZ(ZM*d/pd);pd=d}},{passive:true});
+cb.addEventListener("click",function(e){if(moved)return;var p=e.target.closest("path");if(p){e.stopPropagation();open_(p.dataset.c)}},true);
+dirty=true;
+})();
+</script>
+
+
+
+<script src="country-history.js" defer></script>
+</body>
+</html>
