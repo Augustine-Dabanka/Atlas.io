@@ -131,3 +131,45 @@ body[data-page="country"] .profile-detail{min-height:150px}
 .layer-toggle-planned{opacity:.56}
 .layer-toggle-planned small{margin-left:5px;padding:2px 6px;border:1px solid var(--line);border-radius:999px;color:var(--subtle);font-size:8px;letter-spacing:.08em;text-transform:uppercase}
 .layer-toggle-planned input{cursor:not-allowed}
+
+/* Visual refinement inspired by the supplied hierarchy, layout, typography,
+   restraint, alignment and brand-system references. */
+:root{--content-reading:68ch;--space-scale:clamp(18px,2.5vw,30px)}
+body{font-size:15px;line-height:1.7;letter-spacing:-.008em}
+.page-shell{padding-top:clamp(30px,4vw,52px)}
+.hero-home{gap:clamp(28px,5vw,66px);min-height:480px}
+.hero-copy h1{max-width:12ch;font-size:clamp(40px,5vw,66px);line-height:1.08;letter-spacing:-.06em}
+.hero-copy .lead,.page-intro .lead,.intro-strip p{max-width:var(--content-reading);line-height:1.75}
+.eyebrow,.kicker{letter-spacing:.13em;font-size:10px}
+.hero-meta{gap:12px 18px;font-size:10px;color:var(--subtle)}
+.section-block{padding-top:clamp(42px,5vw,62px)}
+.section-heading{margin-bottom:20px;align-items:center}
+.section-heading h2,.intro-strip h2{line-height:1.18;letter-spacing:-.04em}
+.feature-grid,.continent-grid,.editorial-grid,.country-preview-grid{gap:14px}
+.feature-card{min-height:210px;padding:clamp(18px,2.2vw,25px);gap:22px}
+.feature-card h3{font-size:clamp(18px,2vw,22px);line-height:1.2;margin:8px 0}
+.feature-card p,.continent-card p{max-width:38ch;line-height:1.65}
+.feature-card .kicker{color:var(--subtle)}
+.card-arrow{opacity:.72}
+.continent-card{min-height:160px;padding:18px;background:var(--surface);transition:border-color .2s,background .2s}
+.continent-card:before{background:radial-gradient(ellipse at 75% 25%,rgba(192,235,255,.08),transparent 55%)}
+.continent-card h3{font-size:20px;letter-spacing:-.035em}
+.continent-card p{font-size:10px;color:var(--muted)}
+.editorial-card img{height:clamp(170px,19vw,230px)}
+.editorial-card-copy{padding:16px 17px}
+.editorial-card-copy h3{line-height:1.35;max-width:32ch}
+.editorial-card-copy p{line-height:1.55}
+.country-card{padding:13px 15px;gap:12px;transition:border-color .18s,background .18s}
+.country-card:hover{border-color:rgba(192,235,255,.45);background:var(--surface-2)}
+.country-card img{width:48px;height:32px;object-fit:contain;background:var(--space-2);padding:1px}
+.country-card strong{font-size:12px;line-height:1.4}
+.country-card small{font-size:10px;line-height:1.45;color:var(--subtle)}
+.page-intro{align-items:center;padding-bottom:30px}
+.page-intro h1{line-height:1.1;letter-spacing:-.055em}
+.results-caption{display:flex;justify-content:space-between;gap:18px;align-items:center;color:var(--subtle);font-size:10px;line-height:1.5}
+.site-footer{margin-top:25px}
+.footer-main{gap:clamp(22px,4vw,48px)}
+.footer-brand p{max-width:36ch;line-height:1.65}
+@media(max-width:1000px){.hero-home{gap:30px}.primary-nav{gap:0}.nav-link{padding:8px 7px;font-size:11px}.nav-link svg{display:none}.feature-grid{grid-template-columns:1fr 1fr}.feature-card-large{grid-column:1/-1}.continent-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.hero-home{grid-template-columns:1fr;min-height:0;padding-top:12px}.hero-copy h1{max-width:13ch;font-size:clamp(38px,10vw,52px)}.hero-visual{max-width:540px;width:100%;margin:0 auto}.hero-orbit-note{right:8px;bottom:16px}.intro-strip{grid-template-columns:1fr;gap:14px;padding:26px 0}.section-heading{align-items:flex-start}.section-heading h2{font-size:25px}.feature-grid{grid-template-columns:1fr}.feature-card-large{grid-column:auto}.feature-card{min-height:180px}.continent-grid,.country-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.continent-card{min-height:145px}.editorial-grid{grid-template-columns:1fr}.editorial-card img{height:220px}.results-caption{align-items:flex-start;flex-direction:column;gap:6px}.page-intro{align-items:flex-start;flex-direction:column;gap:18px}.page-intro h1{font-size:clamp(36px,9vw,48px)}}
+@media(prefers-reduced-motion:reduce){.feature-card,.continent-card,.country-card{transition:none}}
