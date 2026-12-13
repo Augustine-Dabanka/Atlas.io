@@ -24,3 +24,9 @@ Solar System Scope planetary equirectangular textures power the selectable plane
 
 ## Country photography
 Country profile images are discovered from Wikimedia Commons. Each image links to its original source page and displays creator/licence metadata when available. Every file retains its own licence requirements.
+
+## Physical geography overlays
+Natural Earth 1:50m rivers and lake centerlines and lakes/reservoirs GeoJSON, public domain: https://www.naturalearthdata.com/downloads/50m-physical-vectors/ . Rendered as generalized reference layers; coverage and detail are cartographic, not exhaustive hydrography.
+
+## Terrain and mountain reference layers
+Esri World Hillshade MapServer tiles: https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer — provider terms apply; credit Esri in the map interface. Natural Earth 1:50m geography region point features are filtered for mountain/peak/volcano/range keywords for a generalized geographic reference; public domain, not an exhaustive mountain inventory.

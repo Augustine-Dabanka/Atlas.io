@@ -4,7 +4,7 @@ import path from 'node:path';
 const root = process.cwd();
 const htmlFiles = fs.readdirSync(root).filter(name => name.endsWith('.html'));
 const errors = [];
-const allowedLayers = new Set(['borders', 'capitals']);
+const allowedLayers = new Set(['borders', 'capitals', 'terrain']);
 
 if (!htmlFiles.length) errors.push('No HTML pages found.');
 
